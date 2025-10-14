@@ -1,54 +1,9 @@
-// import React, { useState } from "react";
-// import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
-// import logo from '../assets/logo.png';  // adjust the relative path accordingly
-
-
-// export default function Navbar() {
-//   const [menuOpen, setMenuOpen] = useState(false);
-//   const navigate = useNavigate(); // hook to navigate programmatically
-
-//   const handleRegisterClick = () => {
-//     navigate("/Register"); // Change "/register" to the route you want
-//   };
-
-//   return (
-//     <nav className="fixed top-6 left-1/2 transform -translate-x-1/2 z-50">
-//       <div className="flex items-center justify-between px-6 py-3 bg-black/40 backdrop-blur-lg border border-white/10 rounded-full shadow-lg">
-        
-//         {/* Logo */}
-//         <Link to="/" className="text-xl font-bold text-white flex items-center gap-2">
-//           <img src={logo} alt="Logo" className="w-6 h-6 object-contain" />
-//           DottFit
-//         </Link>
-
-
-//         {/* Links */}
-//         <div className="hidden md:flex space-x-8 ml-10">
-//           <Link to="/About" className="text-gray-200 hover:text-red-500 transition-colors">
-//             About Us
-//           </Link>
-//           <a href="/Services" className="text-gray-200 hover:text-red-500 transition-colors">
-//             Services
-//           </a>
-//         </div>
-
-//         {/* Register Button */}
-//         <button
-//           onClick={handleRegisterClick}
-//           className="ml-8 bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white px-5 py-2 rounded-full font-medium shadow-md transition-all"
-//         >
-//           Register
-//         </button>
-//       </div>
-//     </nav>
-//   );
-// }
 
 
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi"; // Hamburger icons
-import logo from "../assets/logo.png";
+import logo from "../assets/LOGO 4.png";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,20 +22,38 @@ export default function Navbar() {
     <>
       {/* Top Fixed Navbar */}
       <nav className="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-xl px-4">
-        <div className="flex items-center justify-between px-6 py-3 bg-black/40 backdrop-blur-lg border border-white/10 rounded-full shadow-lg">
-
+        <div
+          className="flex items-center justify-between px-6 py-3 
+          bg-black/40 backdrop-blur-lg 
+          rounded-full border-2 border-orange-400
+          shadow-[0_0_25px_rgba(255,165,0,0.6)]
+          animate-pulse-slow"
+        >
           {/* Logo */}
-          <Link to="/" className="text-xl font-bold text-white flex items-center gap-2">
-            <img src={logo} alt="Logo" className="w-6 h-6 object-contain" />
-            DottFit
+          <Link
+            to="/"
+            className="text-xl font-bold text-white flex items-center gap-3"
+          >
+            <img
+              src={logo}
+              alt="Logo"
+              className="w-12 h-12 object-contain brightness-200 contrast-125 filter drop-shadow-lg"
+            />
+            <span className="text-white font-bold text-lg">DottFit</span>
           </Link>
 
           {/* Desktop Links */}
           <div className="hidden md:flex space-x-8 ml-10">
-            <Link to="/About" className="text-gray-200 hover:text-red-500 transition-colors">
+            <Link
+              to="/About"
+              className="text-gray-200 hover:text-red-500 transition-colors"
+            >
               About Us
             </Link>
-            <Link to="/Services" className="text-gray-200 hover:text-red-500 transition-colors">
+            <Link
+              to="/Services"
+              className="text-gray-200 hover:text-red-500 transition-colors"
+            >
               Services
             </Link>
           </div>
@@ -88,13 +61,20 @@ export default function Navbar() {
           {/* Register Button (Desktop only) */}
           <button
             onClick={handleRegisterClick}
-            className="hidden md:block ml-8 bg-gradient-to-r from-blue-600 to-pink-500 hover:from-blue-700 hover:to-pink-600 text-white px-5 py-2 rounded-full font-medium shadow-md transition-all"
+            className="hidden md:block ml-8 
+              bg-gradient-to-r from-blue-600 to-pink-500 
+              hover:from-blue-700 hover:to-pink-600 
+              text-white px-5 py-2 rounded-full font-medium 
+              shadow-md transition-all"
           >
             Register
           </button>
 
           {/* Hamburger Icon (Mobile only) */}
-          <div className="md:hidden text-white text-2xl cursor-pointer" onClick={toggleMenu}>
+          <div
+            className="md:hidden text-white text-2xl cursor-pointer"
+            onClick={toggleMenu}
+          >
             {menuOpen ? <FiX /> : <FiMenu />}
           </div>
         </div>
